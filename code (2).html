@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UAS Aspek Hukum Dalam Bisnis (ES25020)</title>
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-dark: #0a3642;
+      --accent: #1b7f5c;
+      --danger: #c0392b;
+      --warning: #d97706;
+      --bg: #f3f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .no-select {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 76, 92, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .exam-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      display: none;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .topbar-badges {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .badge.timer-low {
+      background: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    .badge.warn-tab {
+      background: var(--warning);
+      color: #fff;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    .header-banner {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .header-banner h1 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .header-banner p {
+      font-size: 14px;
+      opacity: 0.92;
+    }
+
+    .rules-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      margin-bottom: 18px;
+    }
+
+    .rules-box ul {
+      margin-left: 18px;
+      margin-top: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 15.5px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+      background: #fff;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: #eef6f8;
+    }
+
+    .option-letter {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-text {
+      font-size: 14.5px;
+    }
+
+    textarea.essay-input {
+      width: 100%;
+      min-height: 220px;
+      padding: 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea.essay-input:focus {
+      border-color: var(--primary);
+    }
+
+    .paste-alert {
+      display: none;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .word-count {
+      text-align: right;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-grid-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 8px;
+    }
+
+    .nav-btn {
+      padding: 8px 4px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .nav-btn.answered {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #166534;
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .modal-box h3 {
+      color: var(--danger);
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      font-size: 14.5px;
+      margin-bottom: 18px;
+    }
+
+    .receipt-box {
+      text-align: center;
+    }
+
+    .receipt-check {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .receipt-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .receipt-table td:first-child {
+      font-weight: 600;
+      color: var(--muted);
+      width: 42%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR SAAT UJIAN -->
+  <div id="examTopbar" class="exam-topbar">
+    <div class="topbar-inner">
+      <div class="topbar-title" id="topbarStudent">UAS AHDB (ES25020)</div>
+      <div class="topbar-badges">
+        <span class="badge warn-tab" id="violationBadge">Pindah Tab: 0/3</span>
+        <span class="badge" id="timerBadge">75:00</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- HALAMAN LOGIN / IDENTITAS -->
+    <section id="loginScreen">
+      <div class="header-banner">
+        <h1>UAS Aspek Hukum Dalam Bisnis (ES25020)</h1>
+        <p>Program Studi Ekonomi Syariah • STIT Darul Hijrah Martapura<br>Materi Pertemuan 9–15 | 14 Pilihan Ganda HOTS + 2 Esai</p>
+      </div>
+
+      <div class="card">
+        <div class="rules-box">
+          <strong>Tata Tertib & Sistem Pengawasan Otomatis:</strong>
+          <ul>
+            <li>Durasi pengerjaan <strong id="ruleDuration">75 menit</strong>. Jika waktu habis, jawaban otomatis terkirim.</li>
+            <li>Dilarang menyalin soal atau menempel (<em>paste</em>) jawaban di kolom esai.</li>
+            <li>Dilarang pindah tab, membuka aplikasi lain, atau <em>split screen</em>. Pelanggaran tercatat otomatis dan pada pelanggaran ke-<strong id="ruleMaxViol">3</strong> ujian akan terkirim paksa.</li>
+            <li>Pastikan jaringan internet stabil dan selesaikan ujian dalam satu kali kesempatan.</li>
+          </ul>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="inpNama">Nama Lengkap</label>
+            <input type="text" id="inpNama" required placeholder="Ketik nama lengkap sesuai absen" />
+          </div>
+          <div class="form-group">
+            <label for="inpNim">NIM</label>
+            <input type="text" id="inpNim" required placeholder="Contoh: 250101001" />
+          </div>
+          <div class="form-group">
+            <label for="inpKelas">Kelas / Program</label>
+            <input type="text" id="inpKelas" required placeholder="Contoh: ESY Semester 3 - Reguler" />
+          </div>
+          <div class="form-group">
+            <label for="inpToken">Token Ujian (Dari Dosen)</label>
+            <input type="text" id="inpToken" required placeholder="Masukkan token ujian" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Mulai Mengerjakan UAS</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- HALAMAN UJIAN -->
+    <section id="examScreen" class="hidden">
+      <div class="card no-select" id="questionCard">
+        <div id="questionContainer"></div>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-outline" id="btnPrev">← Sebelumnya</button>
+          <button type="button" class="btn btn-primary" id="btnNext">Selanjutnya →</button>
+          <button type="button" class="btn btn-success hidden" id="btnFinish">Kirim Jawaban UAS ✓</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="nav-grid-title">Navigasi Nomor Soal (Hijau = Sudah Terjawab)</div>
+        <div class="nav-grid" id="navGrid"></div>
+      </div>
+    </section>
+
+    <!-- HALAMAN BUKTI KIRIM -->
+    <section id="receiptScreen" class="hidden">
+      <div class="card receipt-box">
+        <div class="receipt-check">✓</div>
+        <h2>Jawaban UAS Berhasil Dikirim</h2>
+        <p style="color: var(--muted); font-size: 14px; margin-top: 4px;">
+          Silakan <strong>screenshot</strong> halaman ini sebagai bukti pengerjaan ujian.
+        </p>
+
+        <table class="receipt-table">
+          <tr><td>Nama Mahasiswa</td><td id="recNama">-</td></tr>
+          <tr><td>NIM</td><td id="recNim">-</td></tr>
+          <tr><td>Kelas</td><td id="recKelas">-</td></tr>
+          <tr><td>Waktu Terkirim</td><td id="recTime">-</td></tr>
+          <tr><td>Progres Terjawab</td><td id="recProgress">-</td></tr>
+          <tr><td>Catatan Pengawas</td><td id="recLog">-</td></tr>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL PERINGATAN PINDAH TAB -->
+  <div id="warnModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3>⚠ Peringatan Pengawas!</h3>
+      <p id="warnMessage">Anda terdeteksi meninggalkan halaman ujian.</p>
+      <button type="button" class="btn btn-danger btn-block" id="btnCloseWarn">Saya Mengerti, Kembali ke Ujian</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI — SUDAH TERSAMBUNG KE GOOGLE FORM KAMU
+    //    (Kamu hanya perlu ubah TOKEN atau DURATION_MINUTES jika ingin)
+    // =========================================================================
+    const CONFIG = {
+      TOKEN: "AHDB2026",            // Token masuk ujian (tidak peka huruf besar/kecil)
+      DURATION_MINUTES: 75,         // Durasi pengerjaan (menit)
+      MAX_VIOLATIONS: 3,            // Pindah tab ke-3 otomatis terkirim
+      STORAGE_KEY: "uas_ahdb_es25020_final_v1",
+
+      FORM_ACTION_URL: "https://docs.google.com/forms/d/e/1FAIpQLSdXVDX_HrNNsljjhzjrloXogvoD1qd4wDxfu5CUHHcZYg0eyA/formResponse",
+
+      FIELDS: {
+        nama:  "entry.732572483",
+        nim:   "entry.411918769",
+        kelas: "entry.664444237",
+        q1:    "entry.1680676949",
+        q2:    "entry.1507556362",
+        q3:    "entry.81731750",
+        q4:    "entry.821401019",
+        q5:    "entry.232269019",
+        q6:    "entry.1936790679",
+        q7:    "entry.333603962",
+        q8:    "entry.1666826492",
+        q9:    "entry.1127041370",
+        q10:   "entry.357237991",
+        q11:   "entry.183576748",
+        q12:   "entry.1202074652",
+        q13:   "entry.1484421937",
+        q14:   "entry.822040932",
+        esai1: "entry.730108601",
+        esai2: "entry.40334708",
+        log:   "entry.1094431779"
+      }
+    };
+
+    // =========================================================================
+    // 2. BANK SOAL (14 PG HOTS + 2 ESAI — TANPA KUNCI JAWABAN DI KODE)
+    // =========================================================================
+    const PG_QUESTIONS = [
+      {
+        origId: 1,
+        text: 'Sejak 2014, usaha kuliner lokal "Kopi Banua" dikenal luas dengan logo cangkir berwarna merah-emas. Pada 2019, pihak lain yang tidak terkait mendaftarkan merek "Kopi Banuwa" ke DJKI dengan kombinasi warna, jenis huruf, dan kelas produk yang sama persis. Baru pada 2025 (enam tahun setelah pendaftaran), pemilik asli Kopi Banua mengajukan gugatan pembatalan merek ke Pengadilan Niaga. Pihak pendaftar berdalih gugatan sudah kedaluwarsa karena melewati batas 5 tahun dan dirinya dilindungi asas first-to-file. Analisis hukum dan syariah yang paling tepat atas sengketa ini adalah...',
+        options: [
+          { key: "A", text: "Gugatan pemilik asli ditolak karena pendaftaran merek menganut asas first-to-file dan hak gugat otomatis gugur setelah 5 tahun sejak tanggal pendaftaran." },
+          { key: "B", text: 'Pemilik asli hanya berhak meminta royalti secara sukarela, sedangkan sertifikat "Kopi Banuwa" tetap sah karena sudah lolos pemeriksaan substantif DJKI.' },
+          { key: "C", text: "Gugatan tetap dapat dikabulkan karena terdapat indikasi iktikad tidak baik (bad faith) yang mengecualikan batas waktu 5 tahun, dan secara syariah perbuatan tersebut termasuk kezaliman (zulm) yang mewajibkan ganti rugi (dhaman)." },
+          { key: "D", text: "Sengketa tidak dapat diproses di Pengadilan Niaga karena peniruan merek kuliner termasuk ranah Hak Cipta yang perlindungannya bersifat otomatis tanpa pendaftaran." }
+        ]
+      },
+      {
+        origId: 2,
+        text: "Seorang programmer merancang aplikasi keuangan syariah dan telah menuliskan seluruh kode sumber (source code) beserta antarmuka aslinya, tetapi belum mencatatkannya di DJKI. Di sisi lain, seorang penemu mendaftarkan paten metode transaksi berbasis perjudian daring agar tidak ditiru pesaing. Jika kedua kasus tersebut dievaluasi menggunakan hukum positif dan perspektif Fiqh Muamalah (Fatwa MUI No. 1/MUNAS VII/2005), pernyataan yang paling akurat adalah...",
+        options: [
+          { key: "A", text: "Aplikasi programmer belum memiliki perlindungan hukum sebelum didaftarkan, sedangkan paten perjudian tetap sah sebagai harta (al-mal) asalkan memiliki nilai ekonomis." },
+          { key: "B", text: "Aplikasi programmer sudah dilindungi Hak Cipta secara otomatis sejak diwujudkan (deklaratif), sedangkan klaim HAKI atas produk perjudian gugur secara syariah karena tidak lolos sharia filter." },
+          { key: "C", text: "Kedua karya tersebut sama-sama tidak diakui dalam Islam karena konsep harta (al-mal) menurut fikih kontemporer hanya mencakup benda berwujud fisik (a'yan)." },
+          { key: "D", text: "Aplikasi programmer wajib menggunakan asas first-to-file agar hak moralnya muncul, sementara paten perjudian hanya dilarang jika menimbulkan monopoli (ta'assuf fi isti'mal al-haq)." }
+        ]
+      },
+      {
+        origId: 3,
+        text: 'PT Sinar Makmur mencatat penurunan laba bersih dari Rp12 miliar menjadi Rp9,5 miliar, namun arus kas masih positif dan operasional berjalan lancar. Direksi langsung menerbitkan surat PHK massal terhadap 40 karyawan tetap tanpa perundingan bipartit, lalu menetapkan uang pesangon sebesar 0,5x ketentuan dengan alasan "efisiensi karena rugi". Evaluasi yang paling tepat terhadap keputusan direksi tersebut adalah...',
+        options: [
+          { key: "A", text: "PHK tersebut batal demi hukum karena melewati kewajiban bipartit sesuai Putusan MK No. 168/2023, pemotongan pesangon menjadi 0,5x tidak sah karena perusahaan tidak merugi, dan secara syariah mengorbankan kebutuhan dharuriyyat pekerja demi tahsiniyyat perusahaan." },
+          { key: "B", text: "PHK tetap sah secara hukum positif karena PP No. 35/2021 membebaskan pengusaha menentukan efisiensi demi mencegah kerugian, sehingga pekerja wajib menerima kompensasi 0,5x Uang Pesangon." },
+          { key: "C", text: "Tindakan perusahaan dikategorikan sebagai udzur syar'i (force majeure) karena laba turun di atas 15%, sehingga berlaku prinsip berbagi beban (sharing of hardship) tanpa kewajiban membayar upah proses." },
+          { key: "D", text: "Pemotongan pesangon menjadi 0,5x sah menurut Ijarah 'ala al-A'mal karena penurunan laba merupakan risiko bisnis yang wajib ditanggung bersama antara pemilik modal dan pekerja." }
+        ]
+      },
+      {
+        origId: 4,
+        text: "Rina menandatangani kontrak kerja waktu tertentu (PKWT) selama 12 bulan di sebuah perusahaan ritel dengan upah pokok Rp4.000.000 per bulan. Pada akhir bulan ke-9, perusahaan memutus kontraknya secara sepihak tanpa alasan darurat (force majeure) dan hanya ingin membayar gaji bulan terakhir. Berdasarkan PP No. 35/2021 dan prinsip Akad Lazim dalam Fiqh Muamalah, total kewajiban finansial yang seharusnya dibayarkan perusahaan kepada Rina (di luar gaji bulan ke-9) adalah...",
+        options: [
+          { key: "A", text: "Rp0, karena pekerja berstatus PKWT tidak berhak atas pesangon maupun ganti rugi saat terjadi pemutusan kontrak." },
+          { key: "B", text: "Rp3.000.000, yang berasal dari perhitungan Uang Kompensasi proporsional untuk masa kerja 9 bulan saja." },
+          { key: "C", text: "Rp12.000.000, yang berasal dari ganti rugi sisa masa kontrak 3 bulan tanpa perhitungan Uang Kompensasi." },
+          { key: "D", text: "Rp15.000.000, yang terdiri dari Uang Kompensasi Rp3.000.000 (9/12 × Rp4.000.000) ditambah ganti rugi sisa kontrak (ta'widh) Rp12.000.000 (3 × Rp4.000.000)." }
+        ]
+      },
+      {
+        origId: 5,
+        text: "Sebuah pabrik pengolahan kayu mempekerjakan 135 karyawan. Manajemen menolak menerapkan Sistem Manajemen K3 (SMK3) dan meminta pekerja membeli sendiri helm serta masker pelindung, dengan dalih seluruh pekerja sudah didaftarkan ke program BPJS Ketenagakerjaan (JKK) sehingga biaya pengobatan sudah terjamin jika terjadi kecelakaan. Suatu hari, seorang operator mesin menolak mengoperasikan gergaji industri karena pelindung mesinnya rusak dan tidak tersedia APD. Kesimpulan hukum yang tepat adalah...",
+        options: [
+          { key: "A", text: "Penolakan pekerja merupakan tindakan indisipliner yang dapat langsung berujung PHK karena perusahaan sudah memenuhi kewajiban jaminan sosial melalui BPJS." },
+          { key: "B", text: "Pekerja berhak secara hukum menolak pekerjaan berbahaya tersebut berdasarkan Pasal 12 huruf c UU No. 1/1970, sedangkan perusahaan melanggar kewajiban penyediaan APD gratis dan kewajiban SMK3 serta terjebak moral hazard." },
+          { key: "C", text: "Perusahaan tidak wajib menerapkan SMK3 karena syarat minimalnya adalah 200 pekerja, namun tetap wajib mengganti biaya pembelian APD yang dikeluarkan karyawan." },
+          { key: "D", text: "Kepesertaan BPJS Ketenagakerjaan secara otomatis menggugurkan kewajiban preventif K3 perusahaan selama iuran JKK dibayarkan penuh oleh pemberi kerja." }
+        ]
+      },
+      {
+        origId: 6,
+        text: "Pada akhir tahun buku, sebuah lembaga asuransi syariah (Takaful) mengalami lonjakan klaim musibah sehingga saldo rekening Dana Tabarru' mengalami defisit. Salah satu manajer mengusulkan agar dana cadangan Tabarru' diubah statusnya menjadi kontrak bisnis (Tijarah) dan menutup defisit menggunakan pinjaman bank berbunga. Evaluasi yang tepat atas usulan tersebut menurut prinsip Takaful dan Fatwa DSN-MUI adalah...",
+        options: [
+          { key: "A", text: "Usulan dapat diterima asalkan peserta sepakat menanggung bunga pinjaman melalui pemotongan saldo Dana Investasi pribadi pada periode berikutnya." },
+          { key: "B", text: "Pengubahan akad Tabarru' menjadi Tijarah diperbolehkan saat kondisi darurat untuk menjaga kelangsungan perusahaan, sementara penutupan defisit dibebankan kepada negara." },
+          { key: "C", text: "Usulan bertentangan dengan prinsip syariah karena akad Tabarru' tidak boleh diubah menjadi akad Tijarah, dan saat terjadi defisit perusahaan wajib menalanginya dengan akad Qardh (pinjaman tanpa bunga)." },
+          { key: "D", text: "Defisit Dana Tabarru' otomatis menggugurkan hak klaim peserta karena esensi risk sharing berarti klaim hanya dibayar jika dana kolektif sedang surplus (surplus underwriting)." }
+        ]
+      },
+      {
+        origId: 7,
+        text: 'Pak Rudi membeli mesin pemanas air daring seharga Rp2.500.000. Di pojok bawah nota tercetak tulisan sangat kecil: "Segel dibuka berarti risiko beralih sepenuhnya kepada pembeli; no return, no refund." Pada hari ke-3 pemakaian normal, komponen internal mesin korsleting dan menyebabkan kerugian di kamar mandi. Produsen menolak ganti rugi dengan alasan: (1) segel sudah dibuka, (2) pabrik tidak mengetahui adanya cacat internal, dan (3) pembeli harus membuktikan sendiri di pengadilan bahwa listrik rumahnya tidak bermasalah. Penilaian hukum positif yang tepat atas ketiga dalih produsen tersebut adalah...',
+        options: [
+          { key: "A", text: "Dalih (1) dan (2) sah secara hukum karena pembeli telah membuka segel, namun dalih (3) gugur berdasarkan prinsip pembuktian terbalik." },
+          { key: "B", text: "Dalih (2) dapat membebaskan produsen dari ganti rugi sepanjang produsen mampu menunjukkan sertifikat standar mutu produk." },
+          { key: "C", text: "Ketiga dalih tersebut sah selama klausula baku telah dicantumkan pada nota transaksi sebelum barang dikirimkan kepada pembeli." },
+          { key: "D", text: "Ketiga dalih tersebut gugur karena klausula baku pengalihan tanggung jawab batal demi hukum (Pasal 18 UUPK), penjual tetap bertanggung jawab atas cacat tersembunyi meski tidak tahu (Pasal 1506 KUHPerdata), dan beban pembuktian ada pada pelaku usaha (Pasal 28 UUPK)." }
+        ]
+      },
+      {
+        origId: 8,
+        text: "Melanjutkan kasus produk elektronik cacat pabrik yang bergaransi tukar baru 14 hari: barang tersebut meledak hingga hancur total pada hari ke-5 pemakaian. Penjual menolak mengembalikan uang dengan menggunakan dasar Pasal 284 KHES, bahwa hak khiyar pembeli telah gugur karena barang sudah dipakai dan dimanfaatkan selama 5 hari. Bantahan hukum syariah yang paling tepat untuk mematahkan dalih penjual tersebut adalah...",
+        options: [
+          { key: "A", text: "Dalih Pasal 284 KHES gugur karena pemakaian 5 hari yang berujung kerusakan fatal bukan pemanfaatan sempurna; sesuai Pasal 286 KHES jual beli dianggap tidak sah dan uang wajib kembali utuh, ditambah Khiyar Syarth (garansi 14 hari) masih aktif berlaku." },
+          { key: "B", text: "Dalih penjual benar terkait Khiyar 'Aib, sehingga konsumen hanya bisa menuntut ganti rugi sebagian melalui pengadilan negeri tanpa hak pembatalan akad." },
+          { key: "C", text: "Hak garansi 14 hari sebenarnya tidak mengikat dalam Fiqh Muamalah karena masa Khiyar Syarth secara mutlak dibatasi maksimal 3 hari tanpa pengecualian." },
+          { key: "D", text: "Kerugian akibat cacat tersembunyi hanya membebankan kewajiban perbaikan barang kepada penjual, sedangkan biaya pengobatan dan kerusakan properti lain tidak dikenal dalam prinsip ta'widh syariah." }
+        ]
+      },
+      {
+        origId: 9,
+        text: "Pada masa lonjakan harga bahan pokok, KPPU menyelidiki 10 produsen besar. Tim investigator tidak menemukan dokumen perjanjian tertulis maupun bukti komunikasi yang menunjukkan adanya kesepakatan penetapan harga (meeting of minds). Namun, analisis data ekonomi membuktikan 6 produsen secara serentak memangkas volume produksi hingga 18% padahal pasokan bahan baku mereka justru meningkat 6%. Evaluasi yang paling tepat terhadap pembuktian KPPU dan perspektif Fiqh Muamalah atas kasus ini adalah...",
+        options: [
+          { key: "A", text: "Keenam produsen wajib dibebaskan karena tanpa perjanjian tertulis, KPPU tidak memiliki alat bukti yang sah menurut Pasal 42 UU No. 5/1999." },
+          { key: "B", text: "Kasus lebih tepat dijerat dengan Pasal 5 UU No. 5/1999 (per se illegal) karena bukti pengurangan produksi otomatis membuktikan adanya kesepakatan harga." },
+          { key: "C", text: "Kasus lebih kuat dijerat dengan Pasal 19 huruf c UU No. 5/1999 tentang pembatasan peredaran barang melalui alat bukti petunjuk (bukti ekonomi), dan secara syariah merupakan praktik Ihtikar (false supply) yang menimbulkan dharar." },
+          { key: "D", text: "Pengurangan produksi saat bahan baku berlimpah merupakan hak efisiensi perusahaan dan tidak termasuk Ihtikar selama stok tidak disimpan melebihi 40 malam." }
+        ]
+      },
+      {
+        origId: 10,
+        text: "Dalam sebuah tender pengadaan barang bernilai Rp15 miliar, PT X bersekongkol dengan dua perusahaan afiliasi yang sengaja memasukkan penawaran harga sangat tinggi tanpa niat menang agar penawaran PT X terlihat paling wajar. Saat KPPU mulai menyelidiki dugaan pelanggaran Pasal 22 UU No. 5/1999, PT X mengajukan komitmen perubahan perilaku agar perkaranya dihentikan di tahap penyelidikan. Penilaian yang paling tepat atas modus dan permintaan PT X tersebut adalah...",
+        options: [
+          { key: "A", text: "Modus tersebut dalam syariah disebut Ihtikar, dan permohonan penghentian perkara wajib dikabulkan KPPU asalkan PT X menandatangani pakta integritas." },
+          { key: "B", text: "Modus rekayasa permintaan semu tersebut sejalan dengan konsep Bai' an-Najsy (shill bidding), dan permohonan perubahan perilaku tidak dapat diterima karena Pasal 22 termasuk pasal yang dikecualikan pada tahap penyelidikan." },
+          { key: "C", text: "Tindakan PT X tidak melanggar hukum persaingan usaha selama panitia lelang (POKJA) tidak ikut menerima suap secara langsung." },
+          { key: "D", text: "Jika terbukti bersalah, denda maksimal yang dapat dijatuhkan KPPU kepada PT X tetap dibatasi Rp25 miliar sesuai ketentuan lama UU No. 5/1999." }
+        ]
+      },
+      {
+        origId: 11,
+        text: "PT Nusantara Jaya memiliki total aset Rp1,2 triliun dan total utang Rp900 miliar. Pada 2023, perusahaan ini telah mencapai kesepakatan perdamaian (homologasi) dengan para kreditor melalui proses PKPU. Namun, pada 2025, perusahaan gagal membayar cicilan jatuh tempo kepada salah satu pemasok yang porsi piutangnya hanya 0,4% dari total utang perusahaan. Pemasok tersebut mengajukan permohonan pembatalan perdamaian. Direksi menolak dipailitkan karena aset perusahaan masih lebih besar daripada utangnya. Analisis hukum kepailitan Indonesia (UU No. 37/2004) yang tepat adalah...",
+        options: [
+          { key: "A", text: "Permohonan pembatalan perdamaian ditolak karena perusahaan masih dalam kondisi solven (total aset melebihi total utang)." },
+          { key: "B", text: "Pengadilan Niaga tidak dapat memailitkan perusahaan hanya karena gagal bayar utang bernilai kecil di bawah 1% dari total liabilitas." },
+          { key: "C", text: "Jika perdamaian dibatalkan, PT Nusantara Jaya masih berhak mengajukan proposal perdamaian tahap kedua untuk menjaga prinsip going concern." },
+          { key: "D", text: "Permohonan dapat dikabulkan hingga berujung pailit dan langsung masuk tahap insolvensi tanpa hak mengajukan perdamaian baru (Pasal 172 ayat 2), karena sistem kepailitan Indonesia tidak mensyaratkan tes defisit neraca." }
+        ]
+      },
+      {
+        origId: 12,
+        text: "Sebelum diputus pailit oleh Pengadilan Niaga, direktur PT Mega Karya diam-diam menghibahkan sebidang tanah pabrik bernilai Rp8 miliar kepada kerabatnya agar tidak masuk daftar harta pailit. Sementara itu, pihak yang menagih haknya terdiri dari: (1) karyawan yang belum menerima upah tertunggak, (2) Bank pemegang Hak Tanggungan atas mesin pabrik, dan (3) pemasok bahan baku tanpa jaminan. Langkah hukum kurator dan urutan prioritas pembayaran yang benar adalah...",
+        options: [
+          { key: "A", text: "Kurator dapat membatalkan pengalihan tanah menggunakan gugatan Actio Pauliana atas izin Hakim Pengawas; dalam pembagian harta, upah pekerja berada di puncak prioritas melampaui kreditor separatis (Putusan MK No. 67/PUU-XI/2013), sedangkan pemasok dibayar proporsional (pari passu) dari sisa aset." },
+          { key: "B", text: "Tanah yang sudah dihibahkan sebelum putusan pailit tidak dapat ditarik kembali oleh kurator, dan Bank pemegang Hak Tanggungan memiliki prioritas tertinggi di atas upah pekerja." },
+          { key: "C", text: "Pengalihan tanah hanya dapat dibatalkan melalui gugatan pidana di Pengadilan Negeri, sementara seluruh kreditor—termasuk pekerja dan bank—dibagi rata tanpa tingkatan prioritas." },
+          { key: "D", text: "Seluruh aset dikembalikan kepada direksi untuk dikelola di bawah pengawasan Pengurus, lalu pembayaran didahulukan kepada pemasok tanpa jaminan agar operasional tidak terhenti." }
+        ]
+      },
+      {
+        origId: 13,
+        text: 'Dalam akad pembiayaan Mudharabah senilai Rp3 miliar antara Bank Syariah dan CV Agro Lestari, tercantum klausul: "Apabila musyawarah gagal, sengketa diselesaikan melalui BASYARNAS-MUI atau Pengadilan Negeri setempat." Saat sengketa muncul, CV Agro Lestari mendaftarkan gugatan ke Pengadilan Negeri dan menuntut pembatalan kontrak utama agar klausul arbitrase ikut gugur. Evaluasi hukum yang paling tepat atas manuver tersebut adalah...',
+        options: [
+          { key: "A", text: "Gugatan ke Pengadilan Negeri sah karena klausul kontrak memberikan kebebasan memilih salah satu dari dua forum yang tertulis." },
+          { key: "B", text: "Pilihan forum ke Pengadilan Negeri batal demi hukum karena kompetensi absolut ekonomi syariah berada di Pengadilan Agama (Putusan MK No. 93/PUU-X/2012); klausul BASYARNAS tetap mengikat meski kontrak utama dipersoalkan (asas separabilitas), dan putusannya kelak wajib didaftarkan ke Pengadilan Agama maksimal 30 hari agar dapat dieksekusi." },
+          { key: "C", text: "Jika kontrak utama dinyatakan batal, maka kewenangan BASYARNAS otomatis ikut hapus sehingga sengketa harus diselesaikan ulang melalui BANI." },
+          { key: "D", text: "Putusan BASYARNAS dapat langsung dieksekusi secara mandiri oleh majelis arbiter kapan saja tanpa batas waktu pendaftaran di pengadilan." }
+        ]
+      },
+      {
+        origId: 14,
+        text: "Masih terkait sengketa akad Mudharabah pada kasus investasi syariah: audit investigatif menemukan bahwa pengelola dana (mudharib) mengalihkan Rp1 miliar modal ke proyek properti di luar kesepakatan akad tanpa izin pemilik modal (shahibul maal) serta lalai memperpanjang asuransi sehingga stok barang di gudang rusak. Di hadapan Majelis Arbiter BASYARNAS, mudharib berdalih bahwa dalam Mudharabah seluruh kerugian finansial wajib ditanggung shahibul maal. Penilaian syariah dan strategi penyelesaian sengketa yang tepat adalah...",
+        options: [
+          { key: "A", text: "Dalih mudharib benar berdasarkan prinsip Yad al-Amanah, sehingga shahibul maal tidak berhak menuntut pengembalian modal maupun mengeksekusi agunan." },
+          { key: "B", text: "Dalih mudharib gugur, namun shahibul maal sebaiknya memindahkan perkara ke pengadilan terbuka agar prosesnya lebih cepat dan mendapat putusan banding yang lebih kuat." },
+          { key: "C", text: "Dalih mudharib gugur berdasarkan Fatwa DSN-MUI No. 07/2000 karena terbukti melakukan ta'addi, taqshir, dan mukhalafatul syurut sehingga wajib menanggung ganti rugi (ta'widh); jalur BASYARNAS paling strategis karena sidang tertutup menjaga reputasi, diputus ahli maksimal 180 hari, dan bersifat final and binding." },
+          { key: "D", text: "Kerugian akibat pengalihan dana tetap dibagi 50:50 sesuai prinsip an-taradhin, sedangkan sengketa taqshir harus dipisahkan dan diajukan ke KPPU." }
+        ]
+      }
+    ];
+
+    const ESSAY_QUESTIONS = [
+      {
+        id: "e1",
+        label: "ESAI 1 — Studi Kasus Integratif (Bobot 20 Poin)",
+        text: `Anda diminta menjadi Konsultan Hukum Bisnis Syariah untuk menelaah krisis CV Harum Banua (usaha pengolahan minuman herbal) yang menghadapi tiga persoalan sekaligus:
+1) Masalah Konsumen: 200 botol minuman mengalami fermentasi berlebih akibat cacat penyegelan mesin pabrik hingga meledak saat dibuka. Pemilik menolak ganti rugi dengan menunjuk tulisan kecil di label: "Kerusakan setelah barang diterima bukan tanggung jawab produsen; tidak menerima pengembalian uang."
+2) Masalah Tenaga Kerja: Omzet turun 15% (masih untung Rp350 juta), namun pemilik langsung mem-PHK 10 karyawan tetap tanpa perundingan bipartit dan hanya mau membayar 0,5x Uang Pesangon.
+3) Masalah Mitra Investor: Investor akad Mudharabah menemukan dana modal dipakai membeli kendaraan pribadi tanpa izin. Saat investor ingin membawa sengketa ke BASYARNAS-MUI, pemilik CV justru menggugat ke Pengadilan Negeri karena di akad tertulis "BASYARNAS-MUI atau Pengadilan Negeri".
+
+Tugas Anda:
+a) Analisis singkat ketiga masalah di atas berdasarkan hukum positif dan Fiqh Muamalah (sebutkan dasar hukum/prinsip kuncinya).
+b) Rumuskan 3 langkah solusi strategis yang menyelamatkan usaha sekaligus adil secara syariah.
+c) Tulis 1 paragraf nasihat santai (tanpa istilah hukum rumit) agar pemilik CV yang awam hukum mau memperbaiki keputusannya.`
+      },
+      {
+        id: "e2",
+        label: "ESAI 2 — Refleksi & Jejak Ilmu (Bobot 10 Poin)",
+        text: `Sebelum menutup mata kuliah Aspek Hukum Dalam Bisnis, tuliskan refleksi jujur dengan bahasa Anda sendiri:
+a) Pilih SATU materi atau studi kasus (Pertemuan 9–15) yang paling membekas atau paling mengubah cara pandang Anda, lalu jelaskan alasannya.
+b) Hubungkan topik tersebut dengan SATU kejadian nyata yang pernah Anda, keluarga, atau lingkungan sekitar alami (misalnya belanja online, dunia kerja, usaha keluarga, atau kelangkaan barang). Apa yang sekarang Anda pahami secara berbeda?
+c) Tuliskan SATU prinsip hukum/etika syariah dari mata kuliah ini yang ingin Anda pegang terus sebagai "kompas" hidup, beserta satu kesan atau pesan singkat selama mengikuti perkuliahan ini.`
+      }
+    ];
+
+    // =========================================================================
+    // 3. ENGINE UJIAN, PENGACAKAN, TIMER, & PROTEKSI ANTI-AI
+    // =========================================================================
+    let state = null;
+    let timerInterval = null;
+    let isSubmitting = false;
+
+    const totalSteps = PG_QUESTIONS.length + ESSAY_QUESTIONS.length;
+
+    document.getElementById("ruleDuration").textContent = CONFIG.DURATION_MINUTES + " menit";
+    document.getElementById("ruleMaxViol").textContent = CONFIG.MAX_VIOLATIONS;
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function saveState() {
+      if (state) localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(Math.max(0, sec) / 60);
+      const s = Math.max(0, sec) % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    (function init() {
+      const saved = localStorage.getItem(CONFIG.STORAGE_KEY);
+      if (saved) {
+        try {
+          state = JSON.parse(saved);
+          if (state.submitted) {
+            showReceipt();
+          } else {
+            startExamUI();
+          }
+        } catch (e) {
+          localStorage.removeItem(CONFIG.STORAGE_KEY);
+        }
+      }
+    })();
+
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nama = document.getElementById("inpNama").value.trim();
+      const nim = document.getElementById("inpNim").value.trim();
+      const kelas = document.getElementById("inpKelas").value.trim();
+      const token = document.getElementById("inpToken").value.trim();
+
+      if (token.toUpperCase() !== CONFIG.TOKEN.toUpperCase()) {
+        alert("Token ujian salah! Silakan cek kembali token dari dosen.");
+        return;
+      }
+
+      const randomizedPG = shuffle(PG_QUESTIONS).map(q => ({
+        origId: q.origId,
+        text: q.text,
+        options: shuffle(q.options)
+      }));
+
+      state = {
+        student: { nama, nim, kelas },
+        pgOrder: randomizedPG,
+        answers: {},
+        essays: { e1: "", e2: "" },
+        currentStep: 0,
+        endTime: Date.now() + CONFIG.DURATION_MINUTES * 60 * 1000,
+        violations: [],
+        submitted: false,
+        receipt: null
+      };
+
+      saveState();
+      startExamUI();
+    });
+
+    function startExamUI() {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("hidden");
+      document.getElementById("examTopbar").style.display = "block";
+      document.getElementById("topbarStudent").textContent =
+        `${state.student.nama} (${state.student.nim})`;
+
+      updateViolationBadge();
+      enableAntiCheat();
+      renderStep();
+      startTimer();
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      const badge = document.getElementById("timerBadge");
+
+      function tick() {
+        const remaining = Math.ceil((state.endTime - Date.now()) / 1000);
+        badge.textContent = formatTime(remaining);
+        if (remaining <= 300) badge.classList.add("timer-low");
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          submitExam("AUTO-SUBMIT (WAKTU HABIS)");
+        }
+      }
+
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    function renderStep() {
+      const container = document.getElementById("questionContainer");
+      const step = state.currentStep;
+
+      if (step < PG_QUESTIONS.length) {
+        const q = state.pgOrder[step];
+        const savedAns = state.answers[q.origId] || "";
+        const letters = ["A", "B", "C", "D"];
+
+        let html = `
+          <span class="section-tag">Bagian A • Pilihan Ganda HOTS (${step + 1} / ${PG_QUESTIONS.length})</span>
+          <div class="question-text">${step + 1}. ${q.text}</div>
+        `;
+
+        q.options.forEach((opt, idx) => {
+          const isSel = savedAns === opt.key ? "selected" : "";
+          html += `
+            <div class="option-item ${isSel}" data-key="${opt.key}">
+              <div class="option-letter">${letters[idx]}</div>
+              <div class="option-text">${opt.text}</div>
+            </div>
+          `;
+        });
+
+        container.innerHTML = html;
+
+        container.querySelectorAll(".option-item").forEach(el => {
+          el.addEventListener("click", () => {
+            state.answers[q.origId] = el.getAttribute("data-key");
+            saveState();
+            renderStep();
+          });
+        });
+      } else {
+        const eIdx = step - PG_QUESTIONS.length;
+        const eq = ESSAY_QUESTIONS[eIdx];
+        const savedText = state.essays[eq.id] || "";
+
+        container.innerHTML = `
+          <span class="section-tag">Bagian B • ${eq.label}</span>
+          <div class="question-text">${eq.text}</div>
+          <textarea id="essayArea" class="essay-input" placeholder="Ketik jawaban Anda langsung di sini (fitur tempel/paste dinonaktifkan)..."></textarea>
+          <div id="pasteAlert" class="paste-alert">⚠ Fitur tempel (paste) dinonaktifkan. Silakan ketik dengan bahasa Anda sendiri.</div>
+          <div class="word-count" id="wordCount">0 kata</div>
+        `;
+
+        const area = document.getElementById("essayArea");
+        const alertEl = document.getElementById("pasteAlert");
+        const wcEl = document.getElementById("wordCount");
+        area.value = savedText;
+
+        const updateWC = () => {
+          const words = area.value.trim() ? area.value.trim().split(/\s+/).length : 0;
+          wcEl.textContent = words + " kata";
+        };
+        updateWC();
+
+        area.addEventListener("input", () => {
+          state.essays[eq.id] = area.value;
+          saveState();
+          updateWC();
+          renderNavGrid();
+        });
+
+        ["paste", "drop"].forEach(evt => {
+          area.addEventListener(evt, e => {
+            e.preventDefault();
+            alertEl.style.display = "block";
+            setTimeout(() => { alertEl.style.display = "none"; }, 3500);
+          });
+        });
+      }
+
+      document.getElementById("btnPrev").disabled = step === 0;
+      const isLast = step === totalSteps - 1;
+      document.getElementById("btnNext").classList.toggle("hidden", isLast);
+      document.getElementById("btnFinish").classList.toggle("hidden", !isLast);
+
+      renderNavGrid();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("navGrid");
+      let html = "";
+
+      for (let i = 0; i < PG_QUESTIONS.length; i++) {
+        const q = state.pgOrder[i];
+        const answered = Boolean(state.answers[q.origId]);
+        const active = state.currentStep === i;
+        html += `<button type="button" class="nav-btn ${answered ? "answered" : ""} ${active ? "active" : ""}" data-step="${i}">${i + 1}</button>`;
+      }
+
+      ESSAY_QUESTIONS.forEach((eq, idx) => {
+        const stepNum = PG_QUESTIONS.length + idx;
+        const answered = (state.essays[eq.id] || "").trim().length >= 15;
+        const active = state.currentStep === stepNum;
+        html += `<button type="button" class="nav-btn ${answered ? "answered" : ""} ${active ? "active" : ""}" data-step="${stepNum}">E${idx + 1}</button>`;
+      });
+
+      grid.innerHTML = html;
+      grid.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.currentStep = Number(btn.getAttribute("data-step"));
+          saveState();
+          renderStep();
+        });
+      });
+    }
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      if (state.currentStep > 0) {
+        state.currentStep--;
+        saveState();
+        renderStep();
+      }
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      if (state.currentStep < totalSteps - 1) {
+        state.currentStep++;
+        saveState();
+        renderStep();
+      }
+    });
+
+    document.getElementById("btnFinish").addEventListener("click", () => {
+      const pgDone = Object.keys(state.answers).length;
+      const e1Done = (state.essays.e1 || "").trim().length > 0 ? 1 : 0;
+      const e2Done = (state.essays.e2 || "").trim().length > 0 ? 1 : 0;
+      const msg = `Anda telah menjawab ${pgDone}/14 Pilihan Ganda dan ${e1Done + e2Done}/2 Esai.\nYakin ingin mengirim jawaban sekarang?`;
+      if (confirm(msg)) {
+        submitExam("SUBMIT MANUAL");
+      }
+    });
+
+    // =========================================================================
+    // 4. PROTEKSI ANTI-COPY & DETEKSI PINDAH TAB
+    // =========================================================================
+    function updateViolationBadge() {
+      const badge = document.getElementById("violationBadge");
+      badge.textContent = `Pindah Tab: ${state.violations.length}/${CONFIG.MAX_VIOLATIONS}`;
+    }
+
+    function enableAntiCheat() {
+      document.addEventListener("contextmenu", e => {
+        if (!state || state.submitted) return;
+        e.preventDefault();
+      });
+
+      document.addEventListener("copy", e => {
+        if (!state || state.submitted) return;
+        e.preventDefault();
+      });
+
+      document.addEventListener("cut", e => {
+        if (!state || state.submitted) return;
+        e.preventDefault();
+      });
+
+      document.addEventListener("keydown", e => {
+        if (!state || state.submitted) return;
+        const k = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p", "a"].includes(k) && e.target.tagName !== "TEXTAREA") ||
+          ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(k))
+        ) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (!state || state.submitted || isSubmitting) return;
+        if (document.hidden) {
+          const now = new Date().toLocaleTimeString("id-ID", { hour12: false });
+          state.violations.push(now);
+          saveState();
+          updateViolationBadge();
+
+          if (state.violations.length >= CONFIG.MAX_VIOLATIONS) {
+            submitExam("AUTO-SUBMIT (BATAS PINDAH TAB TERLAMPAUI)");
+          } else {
+            document.getElementById("warnMessage").textContent =
+              `Anda terdeteksi keluar dari halaman ujian pada pukul ${now} (Pelanggaran ke-${state.violations.length} dari ${CONFIG.MAX_VIOLATIONS}). Jika mencapai batas, ujian akan otomatis terkirim!`;
+            document.getElementById("warnModal").style.display = "flex";
+          }
+        }
+      });
+    }
+
+    document.getElementById("btnCloseWarn").addEventListener("click", () => {
+      document.getElementById("warnModal").style.display = "none";
+    });
+
+    // =========================================================================
+    // 5. KIRIM DATA KE GOOGLE FORM (URLSearchParams — STABIL DI SEMUA BROWSER)
+    // =========================================================================
+    async function submitExam(reason) {
+      if (isSubmitting || !state || state.submitted) return;
+      isSubmitting = true;
+      clearInterval(timerInterval);
+      document.getElementById("warnModal").style.display = "none";
+
+      const remaining = Math.max(0, Math.ceil((state.endTime - Date.now()) / 1000));
+      const logText = `${reason} | Pindah Tab: ${state.violations.length}x [${state.violations.join(", ") || "-"}] | Sisa Waktu: ${formatTime(remaining)}`;
+
+      const params = new URLSearchParams();
+      params.append(CONFIG.FIELDS.nama, state.student.nama);
+      params.append(CONFIG.FIELDS.nim, state.student.nim);
+      params.append(CONFIG.FIELDS.kelas, state.student.kelas);
+
+      for (let i = 1; i <= 14; i++) {
+        params.append(CONFIG.FIELDS["q" + i], state.answers[i] || "-");
+      }
+
+      params.append(CONFIG.FIELDS.esai1, state.essays.e1 || "-");
+      params.append(CONFIG.FIELDS.esai2, state.essays.e2 || "-");
+      params.append(CONFIG.FIELDS.log, logText);
+
+      try {
+        await fetch(CONFIG.FORM_ACTION_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: params
+        });
+      } catch (err) {
+        console.error("Gagal kirim:", err);
+      }
+
+      const pgCount = Object.keys(state.answers).length;
+      const essayCount = ((state.essays.e1 || "").trim() ? 1 : 0) + ((state.essays.e2 || "").trim() ? 1 : 0);
+
+      state.submitted = true;
+      state.receipt = {
+        time: new Date().toLocaleString("id-ID"),
+        progress: `${pgCount}/14 PG & ${essayCount}/2 Esai`,
+        log: logText
+      };
+      saveState();
+      showReceipt();
+    }
+
+    function showReceipt() {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("examTopbar").style.display = "none";
+      document.getElementById("receiptScreen").classList.remove("hidden");
+
+      document.getElementById("recNama").textContent = state.student.nama;
+      document.getElementById("recNim").textContent = state.student.nim;
+      document.getElementById("recKelas").textContent = state.student.kelas;
+      document.getElementById("recTime").textContent = state.receipt.time;
+      document.getElementById("recProgress").textContent = state.receipt.progress;
+      document.getElementById("recLog").textContent = state.receipt.log;
+    }
+  </script>
+</body>
+</html>
